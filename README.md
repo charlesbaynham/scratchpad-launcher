@@ -1,3 +1,5 @@
+> **Personal fork** of [mstcgalis/scratchpad-launcher](https://github.com/mstcgalis/scratchpad-launcher), customised for one phone. To install the app or report bugs, use the original project.
+
 <div align="center">
 
 <img width="96" src="fastlane/metadata/android/en-US/images/icon.png" alt="">
@@ -8,12 +10,7 @@
 
 A minimal Android launcher with a note built into the home screen.<br>No app to open, no widget to tap, no account.
 
-<a href="https://github.com/mstcgalis/scratchpad-launcher/releases/latest"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" alt="Get it on GitHub" height="60"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.scratchpad.launcher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmstcgalis%2Fscratchpad-launcher%22%2C%22author%22%3A%22mstcgalis%22%2C%22name%22%3A%22Scratchpad%20Launcher%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60"></a>
-<a href="https://f-droid.org/packages/app.scratchpad.launcher/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
-
 <img src="https://img.shields.io/badge/Requires-Android%207.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white" alt="Requires Android 7.0+ (API 24)">
-<img src="https://img.shields.io/github/v/release/mstcgalis/scratchpad-launcher?label=Latest&color=555" alt="Latest release">
 <img src="https://img.shields.io/badge/License-GPLv3-blue" alt="License: GPLv3">
 
 <br>
@@ -22,7 +19,7 @@ A minimal Android launcher with a note built into the home screen.<br>No app to 
 &nbsp;&nbsp;
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" alt="Scratchpad with markdown headings, bold text and tickable checkboxes above the app list" width="260">
 
-[Features](#features) · [Privacy](#privacy) · [Backup and sync](#backup-and-restore) · [Support](#support-the-project) · [Development](#development)
+[Features](#features) · [Privacy](#privacy) · [Backup and sync](#backup-and-restore) · [Development](#development)
 
 </div>
 
@@ -147,12 +144,6 @@ This is page 2.
 
 </details>
 
-## Support the project
-
-If Scratchpad Launcher is useful to you, **[give it a star ⭐](https://github.com/mstcgalis/scratchpad-launcher)**. Once the repo has 100 stars it can be listed in [Obtainium's app directory](https://apps.obtainium.imranr.dev), making it easier for others to find.
-
-Feedback, ideas and bug reports are welcome in [Issues](https://github.com/mstcgalis/scratchpad-launcher/issues) or by email at [daniel@dgalis.sk](mailto:daniel@dgalis.sk).
-
 ## Development
 
 Single Gradle module, built with [`just`](https://github.com/casey/just):
@@ -163,7 +154,7 @@ Single Gradle module, built with [`just`](https://github.com/casey/just):
 | `just test` | Run the unit tests |
 | `just lint` | Run Android Lint |
 | `just run` | Install and launch on a connected device |
-| `just release [VERSION]` | Build, sign, tag and publish a release |
+| `just sync-upstream` | Merge the latest upstream changes |
 
 ## License
 
