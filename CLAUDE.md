@@ -2,7 +2,7 @@
 
 Minimal Android launcher: a markdown note on the top half of the home screen, a short text list of apps on the bottom half. Lineage: Olauncher → [mstcgalis/scratchpad-launcher](https://github.com/mstcgalis/scratchpad-launcher) → this fork.
 
-The fork exists to customise the launcher for its owner's own phone, a Google Pixel (probably a Pixel 7; not confirmed). It isn't published. README.md, `fastlane/` and `TODO.md` describe the upstream project; `TODO.md` and `idea.md` are historical.
+**This fork is just for Charles, so it doesn't need to stay compatible with upstream.** Change or remove whatever suits his phone, a Google Pixel (probably a Pixel 7; not confirmed); other users, devices and languages don't matter. It is permanent and isn't published. `fastlane/`, `TODO.md` and `idea.md` are upstream leftovers, kept only so merges stay clean.
 
 ## Commands
 
@@ -18,7 +18,15 @@ Needs JDK 21 and the Android SDK (platform 35, build-tools 35.0.0), found throug
 
 The `justfile` wraps these. There is no CI, so run tests and lint before pushing.
 
-**Never run `just release`.** It is the upstream maintainer's: it pushes a commit and tag, needs their keystore, uses BSD `sed`, and publishes to `mstcgalis/scratchpad-launcher`.
+## Upstream
+
+Changes flow one way, from upstream to here. Never push, open PRs or issues, or publish releases to `mstcgalis/scratchpad-launcher`. `gh pr create` in a fork targets the parent by default, so always pass `--repo charlesbaynham/scratchpad-launcher`.
+
+To pull updates, run `just sync-upstream` on a branch, resolve conflicts, then test and lint. Merge that PR with a merge commit: squashing loses the shared history and makes the next sync conflict. If the merge brings back these, remove them again:
+
+- the `release` recipe in the `justfile`
+- upstream URLs in `Constants.kt` (`URL_GITHUB`, `URL_PRIVACY`), which the About links in Settings use
+- install badges and the Support section in `README.md`
 
 If Maven Central returns 429 in a cloud session, retry, or use a Gradle init script (`-I`, kept outside the repo) pointing at `https://maven-central.storage-download.googleapis.com/maven2/`.
 
@@ -58,7 +66,7 @@ Kotlin, XML views with view binding, single `:app` module. No Compose, DI, datab
 3. In `SettingsFragment.kt`: add the view to the list in `initClickListeners`, a branch in `onClick` (use `pick(...)` for choices), and a `populate…` call from `onViewCreated`.
 4. Read it in the relevant screen. The home view is rebuilt on return from Settings, so no refresh event is usually needed.
 
-Backup and restore pick it up automatically.
+Settings → Back up / Restore (`helper/Backup.kt`) picks it up automatically: the backup holds every setting, home apps and all note pages.
 
 ## Conventions
 
@@ -67,6 +75,5 @@ Backup and restore pick it up automatically.
 - Comments explain why. A `ponytail:` comment marks a deliberate shortcut and when to revisit it.
 - New strings go in `res/values/` in English only; upstream leaves them untranslated.
 - Commits follow `type(scope): summary`, e.g. `fix(sync): …`.
-- Keep changes small and local: upstream is active, and wide refactors, renames or reformatting make its updates hard to merge.
-- Leave `versionCode`, `versionName` and `fastlane/` alone so they don't conflict with upstream.
+- Diverge from upstream freely when a change calls for it. Charles still pulls its updates occasionally, so skip renames and reformatting that gain nothing.
 - GPLv3: keep licence and attribution.
