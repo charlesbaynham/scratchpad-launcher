@@ -16,7 +16,7 @@ Needs JDK 21 and the Android SDK (platform 35, build-tools 35.0.0), found throug
 | Lint | `./gradlew lintDebug` |
 | Install and launch over adb | `just run` |
 
-The `justfile` wraps these. There is no CI, so run tests and lint before pushing.
+The `justfile` wraps these. CI (`.github/workflows/build.yml`) runs only on `main`, so run tests and lint before pushing.
 
 ## Upstream
 
@@ -33,7 +33,9 @@ If Maven Central returns 429 in a cloud session, retry, or use a Gradle init scr
 ## Installing on the phone
 
 - Debug builds have the ID `app.scratchpad.launcher.debug`, so they install alongside a release build, with separate data. Move data across with Settings → Back up / Restore.
-- Android only updates an app in place if the signing key matches. Each machine, including every fresh cloud container, generates its own debug key. An APK from a different machine needs an uninstall first, which **deletes the note and settings**: back up first.
+- Android only updates an app in place if the signing key matches. The fixed key lives on Charles's machine (`~/keys/scratchpad-launcher/`) and in the GitHub Actions secrets `RELEASE_KEYSTORE_BASE64` and `RELEASE_KEYSTORE_PASSWORD`. `scripts/new-signing-key.sh` created both; never replace the key or commit it, as this repo is public.
+- **Install APKs from the "Build APK" workflow**: it runs on every push to `main`, or by hand, and uploads the signed APK as an artifact. For a local signed build, `source ~/keys/scratchpad-launcher/credentials.env` first.
+- Builds without that environment, including any made in a cloud session, get a throwaway debug key. Don't hand those over for installing: switching keys needs an uninstall, which **deletes the note and settings**.
 - Restore does not bring back the sync folder, and system grants (default launcher, usage access, accessibility service) must be given again.
 
 ## Architecture
