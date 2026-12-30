@@ -37,7 +37,7 @@ android {
         release {
             debuggable false
             minifyEnabled true
-            // unsigned unless signing env is set: `just release` signs with apksigner 34 (F-Droid needs it)
+            // unsigned unless signing env is set
             if (System.getenv("RELEASE_KEYSTORE_PASSWORD")) signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -45,6 +45,8 @@ android {
             debuggable true
             minifyEnabled false
             applicationIdSuffix ".debug"
+            // Fixed key when the signing env is set, so updates install in place; else this machine's debug key
+            if (System.getenv("RELEASE_KEYSTORE_PASSWORD")) signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
